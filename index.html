@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome to TECH.RICA — Your Trusted Online Marketplace</title>
+  <style>
+    /* =======================
+       Base Reset & Setup
+    ========================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #1b5e20;
+      overflow-x: hidden;
+    }
+
+    /* =======================
+       Navbar
+    ========================== */
+    nav {
+      background-color: #1b5e20;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 15px 20px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+      animation: fadeInDown 1s ease-out;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 10px 20px;
+      font-weight: 500;
+      font-size: 1.05em;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background-color: #c8e6c9;
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    nav a:hover {
+      color: #c8e6c9;
+      transform: scale(1.1);
+    }
+
+    /* =======================
+       Hero Section
+    ========================== */
+    .hero {
+      text-align: center;
+      padding: 120px 20px;
+      background: linear-gradient(135deg, #1b5e20, #2e7d32, #43a047);
+      color: white;
+      position: relative;
+      overflow: hidden;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('https://www.transparenttextures.com/patterns/diagonal-noise.png');
+      opacity: 0.08;
+    }
+
+    .hero h1 {
+      font-size: 3em;
+      margin-bottom: 15px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      animation: slideDown 1s ease-out;
+    }
+
+    .hero p {
+      font-size: 1.2em;
+      margin-bottom: 30px;
+      opacity: 0.9;
+      animation: fadeInUp 1.2s ease;
+    }
+
+    .hero button {
+      background-color: white;
+      color: #1b5e20;
+      border: none;
+      padding: 14px 35px;
+      font-size: 1.1em;
+      font-weight: 600;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      transition: all 0.4s ease;
+    }
+
+    .hero button:hover {
+      background-color: #c8e6c9;
+      transform: scale(1.08);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    /* =======================
+       About Section
+    ========================== */
+    .about {
+      padding: 80px 20px;
+      max-width: 1000px;
+      margin: auto;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 1s ease;
+    }
+
+    .about.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .about h2 {
+      color: #1b5e20;
+      font-size: 2.3em;
+      margin-bottom: 25px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .about h2::after {
+      content: "";
+      display: block;
+      width: 60%;
+      height: 4px;
+      margin: 10px auto 0;
+      background-color: #1b5e20;
+      border-radius: 2px;
+    }
+
+    .about p {
+      font-size: 1.15em;
+      color: #2e7d32;
+      line-height: 1.8em;
+      animation: fadeIn 1.5s ease;
+    }
+
+    /* =======================
+       Footer
+    ========================== */
+    footer {
+      background-color: #1b5e20;
+      color: white;
+      text-align: center;
+      padding: 25px 10px;
+      margin-top: 70px;
+      box-shadow: 0 -4px 8px rgba(0,0,0,0.2);
+      animation: fadeInUp 1.5s ease;
+    }
+
+    footer p {
+      margin: 8px 0;
+    }
+
+    footer a {
+      color: #c8e6c9;
+      text-decoration: none;
+      margin: 0 10px;
+      transition: color 0.3s ease;
+    }
+
+    footer a:hover {
+      color: white;
+    }
+
+    /* =======================
+       Animations
+    ========================== */
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    @keyframes fadeInUp {
+      from {opacity: 0; transform: translateY(30px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes slideDown {
+      from {opacity: 0; transform: translateY(-40px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes fadeInDown {
+      from {opacity: 0; transform: translateY(-20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="product details.html">Products</a>
+    <a href="shopping cart.html">Shopping Cart</a>
+    <a href="order confirmation.html">Order Confirmation</a>
+    <a href="checkout.html">Checkout</a>
+    <a href="account.html">Account</a>
+    <a href="sell with us.html">Sell With Us</a>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>Welcome to TECH.RICA</h1>
+    <p>Where innovation meets convenience — explore quality products, top brands, and unbeatable deals.</p>
+    <button onclick="window.location.href='product details.html'">Shop Now</button>
+  </section>
+
+  <!-- About Section -->
+  <section class="about" id="about">
+    <h2>About TECH.RICA</h2>
+    <p>
+      At <strong>TECH.RICA</strong>, we connect buyers and sellers through a seamless, secure, and innovative 
+      e-commerce platform. Whether you’re looking for top-notch electronics, fashion essentials, or home appliances, 
+      we bring everything closer to you with reliability and trust.<br><br>
+      Our mission is to make online shopping fast, easy, and enjoyable. 
+      We’re not just a marketplace — we’re a community of innovators and entrepreneurs 
+      empowering digital trade across Africa. 🌍
+    </p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 TECH.RICA — Empowering Online Entrepreneurs in Kenya 🇰🇪</p>
+    <p>
+      <a href="#">Privacy Policy</a> | 
+      <a href="#">Terms of Service</a> | 
+      <a href="#">Contact Us</a>
+    </p>
+  </footer>
+
+  <!-- Scroll Animation Script -->
+  <script>
+    const aboutSection = document.querySelector('.about');
+    window.addEventListener('scroll', () => {
+      const sectionTop = aboutSection.getBoundingClientRect().top;
+      const windowHeight = window.innerHeight;
+      if (sectionTop < windowHeight - 100) {
+        aboutSection.classList.add('visible');
+      }
+    });
+  </script>
+</body>
+</html>
